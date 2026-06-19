@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jai Hind Canteen - Student Dashboard</title>
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="navbar">
+    <div class="logo-wrap">
+      <svg class="crest-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" width="40" height="44">
+        <path d="M15,10 C40,5 60,5 85,10 C85,50 80,75 50,105 C20,75 15,50 15,10 Z" fill="#1A3A6E" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M20,14 C41,10 59,10 80,14 C80,48 75,71 50,98 C25,71 20,48 20,14 Z" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M10,8 C35,2 65,2 90,8 C85,16 15,16 10,8 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+        <text x="50" y="13.5" font-family="'Poppins', sans-serif" font-weight="900" font-size="5" fill="#1A3A6E" text-anchor="middle">I WILL &amp; I CAN</text>
+        <path d="M50,71 C48,77 52,77 50,83 C48,77 52,77 50,71 Z" fill="#D4AF37" stroke="#1A1A1A" stroke-width="0.8"/>
+        <text x="50" y="42" font-family="'Playfair Display', serif" font-weight="900" font-style="italic" font-size="11" fill="#FFFFFF" text-anchor="middle">Jai</text>
+        <text x="50" y="55" font-family="'Playfair Display', serif" font-weight="900" font-style="italic" font-size="11" fill="#FFFFFF" text-anchor="middle">Hind</text>
+      </svg>
+      <div class="logo">JAI HIND CANTEEN</div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="buzz.html">Campus Buzz</a></li>
+      <li><a href="rewards.html">Rewards</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" id="nav-auth-link">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Split Dashboard Grid -->
+  <main class="dashboard-grid">
+    
+    <!-- Left Profile Side Card -->
+    <aside class="student-card">
+      <div class="student-avatar-wrap">
+        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400" alt="Student Profile Picture">
+      </div>
+      <div>
+        <h2 id="student-name-label" style="font-size:1.4rem;">Rahul Mehta</h2>
+        <p id="student-roll-label" style="font-size:0.75rem; font-weight:800; color:#a0aec0; text-transform:uppercase;">FYBMS-702</p>
+      </div>
+
+      <div class="coin-balance-card">
+        <i class="fa-solid fa-coins" style="color:var(--vibrant-gold); font-size:1.25rem;"></i>
+        <div>
+          <div style="font-size:0.6rem; text-transform:uppercase; color:var(--primary-navy);">Your JHC Coins Balance</div>
+          <div style="font-size:1.15rem; color:var(--primary-navy); font-weight:900;" class="coins-balance-val">250</div>
+        </div>
+      </div>
+
+      <div style="text-align:left; width:100%; border-top:1.5px dashed #cbd5e0; padding-top:16px; display:flex; flex-direction:column; gap:10px;">
+        <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--primary-navy);"><i class="fa-solid fa-user-gear"></i> Student Details</div>
+        <div style="font-size:0.8rem; font-weight:600;"><span style="color:#718096;">Email:</span> <br><span id="student-email-label">rahul.mehta@jaihindcollege.edu.in</span></div>
+        <div style="font-size:0.8rem; font-weight:600;"><span style="color:#718096;">Classroom:</span> <span id="student-room-label">BMS - Room 402</span></div>
+      </div>
+
+      <button onclick="logoutStudent()" class="btn btn-black" style="width: 100%; padding: 8px; font-size:0.75rem; margin-top:10px;">Sign Out Profile</button>
+    </aside>
+
+    <!-- Right Panels (Active Pre-Orders, History) -->
+    <section style="display:flex; flex-direction:column; gap:30px;">
+      
+      <!-- Active Pre-Orders Tickers -->
+      <div>
+        <h2 style="font-size:1.5rem; margin-bottom:16px;"><i class="fa-solid fa-hourglass-half" style="color:var(--premium-gold);"></i> Active Pre-Orders</h2>
+        <div id="active-orders-container">
+          <!-- Dynamic Active Tickets populated here -->
+        </div>
+      </div>
+
+      <!-- History Log -->
+      <div>
+        <h2 style="font-size:1.5rem; margin-bottom:16px;"><i class="fa-solid fa-history" style="color:var(--secondary-navy);"></i> Canteen Purchase History</h2>
+        <div style="background:white; border:var(--border-thick); border-radius:var(--radius-panel); padding:20px; box-shadow:var(--shadow-flat); overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:left;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--primary-navy); font-size:0.8rem; text-transform:uppercase;">
+                <th style="padding:10px;">Order ID</th>
+                <th style="padding:10px;">Date</th>
+                <th style="padding:10px;">Items</th>
+                <th style="padding:10px;">Amount Paid</th>
+                <th style="padding:10px;">Location</th>
+                <th style="padding:10px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="history-rows-container" style="font-size:0.85rem; font-weight:600;">
+              <!-- History rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer style="margin-top:80px;">
+    <p>© 2026 Jai Hind Canteen. Skip the Queue, Grab the Food.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- Interactive script for active pre-order tracking and dynamic SVG QR rendering -->
+  <script>
+    let countdownIntervals = {};
+
+    window.addEventListener('load', () => {
+      syncDashboard();
+    });
+
+    function logoutStudent() {
+      const user = window.JHC_State.get(window.JHC_State.KEYS.USER);
+      if (user) {
+        user.isLoggedIn = false;
+        window.JHC_State.set(window.JHC_State.KEYS.USER, user);
+      }
+      window.JHC_Sounds.cancel();
+      window.location.href = 'login.html';
+    }
+
+    function syncDashboard() {
+      const user = window.JHC_State.get(window.JHC_State.KEYS.USER);
+      if (!user || !user.isLoggedIn) {
+        alert('You must log in to view your student dashboard!');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Sync labels
+      document.getElementById('student-name-label').innerText = user.name;
+      document.getElementById('student-roll-label').innerText = user.roll;
+      document.getElementById('student-email-label').innerText = user.email;
+      document.getElementById('student-room-label').innerText = user.classroom;
+
+      // Render Active & History orders
+      const orders = window.JHC_State.get(window.JHC_State.KEYS.ORDERS, []);
+      const activeContainer = document.getElementById('active-orders-container');
+      const historyContainer = document.getElementById('history-rows-container');
+
+      if (!activeContainer || !historyContainer) return;
+
+      const activeOrders = orders.filter(o => o.status !== 'Completed');
+      const completedOrders = orders.filter(o => o.status === 'Completed');
+
+      // 1. Render Active pre-orders
+      if (activeOrders.length === 0) {
+        activeContainer.innerHTML = `
+          <div style="background:white; border:var(--border-thin); border-radius:var(--radius-panel); padding:30px; text-align:center; font-weight:700; color:#a0aec0; box-shadow:var(--shadow-flat-small);">
+            <i class="fa-solid fa-bowl-food" style="font-size:2.5rem; color:#cbd5e0; margin-bottom:10px;"></i>
+            <p>No active pre-orders. Go order some samosas!</p>
+          </div>
+        `;
+      } else {
+        activeContainer.innerHTML = activeOrders.map(order => {
+          const itemsText = order.items.map(i => `${i.name} (Qty: ${i.quantity})`).join(', ');
+          
+          if (order.paymentStatus === 'Failed' || order.paymentStatus === 'Pending' || order.status === 'Payment Failed' || order.status === 'Pending Payment') {
+            const isPending = order.paymentStatus === 'Pending';
+            return `
+              <div class="token-ticket failed-ticket" id="ticket-${order.orderId}" style="border: 2px dashed ${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; background: ${isPending ? 'rgba(212, 175, 55, 0.08)' : 'rgba(239, 68, 68, 0.08)'}; box-shadow: 0 4px 6px rgba(0,0,0,0.15);">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.7rem; font-weight:800; color:${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; text-transform:uppercase;">
+                    <i class="fa-solid ${isPending ? 'fa-spinner fa-spin' : 'fa-triangle-exclamation'}"></i> ${isPending ? 'Payment Awaiting' : 'Transaction Declined'}
+                  </span>
+                  <span class="ticket-code" style="background:${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; color:var(--primary-navy);">${isPending ? 'PENDING' : 'DECLINED'}</span>
+                </div>
+
+                <div class="timer-box" style="margin-top:12px; background: ${isPending ? 'rgba(212,175,55,0.1)' : 'rgba(239,68,68,0.1)'}; border-color: ${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'};">
+                  <div class="timer-label" style="color:${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; font-weight:800;">${isPending ? 'AWAITING AUTHORIZATION' : 'PAYMENT FAILED'}</div>
+                  <div class="timer-countdown" style="color:${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; font-size:1.8rem; letter-spacing:0;">₹${order.amount}</div>
+                </div>
+
+                <div class="token-dashed-line" style="border-top-color: ${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'};"></div>
+
+                <!-- Receipt Ticket details -->
+                <div style="font-size:0.8rem; font-weight:700; line-height:1.8; color:var(--primary-navy);">
+                  <div><strong>Order ID:</strong> ${order.orderId}</div>
+                  <div><strong>Date &amp; Time:</strong> ${order.date}</div>
+                  <div><strong>Student Name:</strong> ${user.name}</div>
+                  <div><strong>Items:</strong> ${itemsText}</div>
+                  <div><strong>Total Amount:</strong> ₹${order.amount}</div>
+                  <div style="color:${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; margin-top:4px;"><strong>Payment Status:</strong> ${order.paymentStatus}</div>
+                </div>
+
+                <div class="token-dashed-line" style="border-top-color: ${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'};"></div>
+
+                <div style="font-size:0.65rem; color:#718096; line-height:1.4; margin-bottom:12px;">
+                  ${isPending ? 'This transaction is awaiting secure gateway authorization. You can retry paying to complete placement.' : 'Your payment authorization failed or was dismissed. The order has not been placed. You can retry or cancel.'}
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                  <button onclick="deleteFailedOrder('${order.orderId}')" class="btn" style="flex:1; padding:8px 14px; font-size:0.75rem; border-color: #cbd5e0; cursor:none !important;">
+                    <i class="fa-solid fa-trash"></i> Cancel
+                  </button>
+                  <button onclick="retryOrderPayment('${order.orderId}')" class="btn btn-navy" style="flex:2; padding:8px 14px; font-size:0.75rem; background: ${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; border-color: ${isPending ? 'var(--vibrant-gold)' : 'var(--alert-red)'}; color: ${isPending ? 'var(--primary-navy)' : 'white'}; font-weight:800; cursor:none !important;">
+                    <i class="fa-solid fa-rotate-right"></i> ${isPending ? 'Authorize Pay' : 'Retry Payment'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+          
+          // Determine status steps active classes
+          const stages = ['Placed', 'Preparing Ingredients', 'Cooking', 'Packaging', 'Ready at Food Counter'];
+          const currentStageIdx = stages.indexOf(order.status) !== -1 ? stages.indexOf(order.status) : 1;
+
+          // Countdown time limit
+          let countdownText = '15:00';
+          if (!countdownIntervals[order.orderId]) {
+            startCountdownTimer(order.orderId, order.duration * 60);
+          }
+
+          return `
+            <div class="token-ticket" id="ticket-${order.orderId}">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.7rem; font-weight:800; color:var(--secondary-navy); text-transform:uppercase;">
+                  <i class="fa-solid fa-school"></i> ${order.classroom}
+                </span>
+                <span class="ticket-code">${order.tokenNum}</span>
+              </div>
+
+              <!-- Big Countdown Clock -->
+              <div class="timer-box" style="margin-top:12px;">
+                <div class="timer-label">Food ready when bell rings</div>
+                <div class="timer-countdown" id="timer-clock-${order.orderId}">${countdownText}</div>
+              </div>
+
+              <!-- Progress Timeline Tracker bar -->
+              <div class="progress-line-container" style="margin-top:16px;">
+                <div class="progress-bar-active" style="width: ${((currentStageIdx + 1) / stages.length) * 100}%;"></div>
+                
+                <div class="progress-step ${currentStageIdx >= 0 ? (currentStageIdx > 0 ? 'completed' : 'active') : ''}">
+                  <div class="progress-dot"><i class="fa-solid fa-clipboard-list"></i></div>
+                  <div class="progress-label">Placed</div>
+                </div>
+
+                <div class="progress-step ${currentStageIdx >= 1 ? (currentStageIdx > 1 ? 'completed' : 'active') : ''}">
+                  <div class="progress-dot"><i class="fa-solid fa-kitchen-set"></i></div>
+                  <div class="progress-label">Prep</div>
+                </div>
+
+                <div class="progress-step ${currentStageIdx >= 2 ? (currentStageIdx > 2 ? 'completed' : 'active') : ''}">
+                  <div class="progress-dot"><i class="fa-solid fa-fire-burner"></i></div>
+                  <div class="progress-label">Cook</div>
+                </div>
+
+                <div class="progress-step ${currentStageIdx >= 3 ? (currentStageIdx > 3 ? 'completed' : 'active') : ''}">
+                  <div class="progress-dot"><i class="fa-solid fa-box-open"></i></div>
+                  <div class="progress-label">Pack</div>
+                </div>
+
+                <div class="progress-step ${currentStageIdx >= 4 ? 'active' : ''}">
+                  <div class="progress-dot"><i class="fa-solid fa-circle-check"></i></div>
+                  <div class="progress-label">Ready</div>
+                </div>
+              </div>
+
+              <div class="token-dashed-line"></div>
+
+              <!-- Receipt Ticket details -->
+              <div style="font-size:0.8rem; font-weight:700; line-height:1.8; color:var(--primary-navy);">
+                <div><strong>Order ID:</strong> ${order.orderId}</div>
+                <div><strong>Date &amp; Time:</strong> ${order.date}</div>
+                <div><strong>Student Name:</strong> ${user.name}</div>
+                <div><strong>Items:</strong> ${itemsText}</div>
+                <div><strong>Total Amount:</strong> ₹${order.amount}</div>
+                <div style="color:var(--fresh-green); margin-top:4px;"><strong>Status:</strong> ${order.status}</div>
+              </div>
+
+              <div class="token-dashed-line"></div>
+
+              <!-- Ticket Footer with SVG QR Code -->
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-size:0.65rem; color:#718096; max-width:260px; line-height:1.4;">
+                  Show this token at the Food Counter Table 2 to collect your ready snacks. Completely digital.
+                </div>
+                <!-- SVG QR Code Vector -->
+                <svg width="60" height="60" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #cbd5e0; padding:4px; border-radius:4px; box-shadow:var(--shadow-flat-small); background:white;">
+                  <rect x="0" y="0" width="7" height="7" fill="#1A3A6E"/>
+                  <rect x="1" y="1" width="5" height="5" fill="white"/>
+                  <rect x="2" y="2" width="3" height="3" fill="#1A3A6E"/>
+                  <rect x="22" y="0" width="7" height="7" fill="#1A3A6E"/>
+                  <rect x="23" y="1" width="5" height="5" fill="white"/>
+                  <rect x="24" y="2" width="3" height="3" fill="#1A3A6E"/>
+                  <rect x="0" y="22" width="7" height="7" fill="#1A3A6E"/>
+                  <rect x="1" y="22" width="5" height="5" fill="white"/>
+                  <rect x="2" y="22" width="3" height="3" fill="#1A3A6E"/>
+                  <rect x="10" y="2" width="2" height="2" fill="#1A3A6E"/>
+                  <rect x="15" y="4" width="3" height="2" fill="#1A3A6E"/>
+                  <rect x="12" y="10" width="4" height="4" fill="#1A3A6E"/>
+                  <rect x="18" y="12" width="3" height="3" fill="#1A3A6E"/>
+                  <rect x="10" y="20" width="4" height="2" fill="#1A3A6E"/>
+                  <rect x="15" y="22" width="5" height="5" fill="#1A3A6E"/>
+                </svg>
+              </div>
+
+              <div style="display:flex; gap:10px; margin-top:16px;">
+                <button onclick="downloadTokenPDF('${order.orderId}')" class="btn" style="flex:1; padding:8px 14px; font-size:0.75rem; cursor:none !important;">
+                  <i class="fa-solid fa-download"></i> Download Token
+                </button>
+                <button onclick="trackOrderTimeline('${order.orderId}')" class="btn btn-navy" style="flex:1; padding:8px 14px; font-size:0.75rem; cursor:none !important;">
+                  <i class="fa-solid fa-map-location-dot"></i> Track Order
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Render History
+      if (completedOrders.length === 0) {
+        historyContainer.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; padding:20px; color:#a0aec0;">No previous orders found.</td>
+          </tr>
+        `;
+      } else {
+        historyContainer.innerHTML = completedOrders.map(order => {
+          const itemsText = order.items.map(i => `${i.name} (x${i.quantity})`).join(', ');
+          return `
+            <tr style="border-bottom:1.5px solid #edf2f7;">
+              <td style="padding:12px;">${order.orderId}</td>
+              <td style="padding:12px;">${order.date}</td>
+              <td style="padding:12px; color:var(--primary-navy); max-width:280px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">${itemsText}</td>
+              <td style="padding:12px;">₹${order.amount}</td>
+              <td style="padding:12px;">${order.classroom}</td>
+              <td style="padding:12px; color:var(--fresh-green);"><span class="neo-badge green" style="box-shadow:none; padding:2px 6px;">Served</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    // Interactive countdown logic
+    function startCountdownTimer(orderId, totalSeconds) {
+      if (countdownIntervals[orderId]) clearInterval(countdownIntervals[orderId]);
+
+      countdownIntervals[orderId] = setInterval(() => {
+        totalSeconds--;
+        const clockEl = document.getElementById(`timer-clock-${orderId}`);
+
+        if (totalSeconds <= 0) {
+          clearInterval(countdownIntervals[orderId]);
+          if (clockEl) clockEl.innerText = "00:00";
+          
+          // Shift status to Ready at Food Counter
+          updateOrderLocalStatus(orderId, 'Ready at Food Counter');
+          return;
+        }
+
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        const disp = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        if (clockEl) clockEl.innerText = disp;
+
+        // Dynamic stage updates based on countdown progress
+        if (totalSeconds === 750) {
+          updateOrderLocalStatus(orderId, 'Preparing Ingredients');
+        } else if (totalSeconds === 500) {
+          updateOrderLocalStatus(orderId, 'Cooking');
+        } else if (totalSeconds === 200) {
+          updateOrderLocalStatus(orderId, 'Packaging');
+        }
+
+      }, 1000);
+    }
+
+    function updateOrderLocalStatus(orderId, nextStatus) {
+      const orders = window.JHC_State.get(window.JHC_State.KEYS.ORDERS, []);
+      const match = orders.find(o => o.orderId === orderId);
+      if (match && match.status !== nextStatus) {
+        match.status = nextStatus;
+        window.JHC_State.set(window.JHC_State.KEYS.ORDERS, orders);
+        syncDashboard();
+        window.JHC_UI.showNotification(`Order ${match.tokenNum} Update`, `Status changed to: ${nextStatus}`);
+      }
+    }
+
+    function retryOrderPayment(orderId) {
+      window.JHC_Sounds.click();
+      const orders = window.JHC_State.get(window.JHC_State.KEYS.ORDERS, []);
+      const order = orders.find(o => o.orderId === orderId);
+      if (!order) return;
+
+      const user = window.JHC_State.get(window.JHC_State.KEYS.USER);
+      const prefillInfo = {
+        name: user.name || 'Student Guest',
+        email: user.email || 'student.jhc@jaihindcollege.edu.in',
+        contact: user.phone || '9820098200'
+      };
+
+      const mockToken = 'TK-' + Math.floor(100 + Math.random() * 900);
+
+      // Launch Razorpay Checkout for retry
+      window.RazorpayCheckout.open({
+        amount: Math.round(order.amount * 100),
+        name: 'Jai Hind Canteen',
+        description: 'Retry Pre-Order Payment',
+        order_id: order.orderId,
+        prefill: prefillInfo,
+        handler: (response) => {
+          // Success
+          order.paymentId = response.razorpay_payment_id;
+          order.paymentStatus = 'Successful';
+          order.status = 'Preparing Ingredients';
+          order.tokenNum = mockToken;
+          
+          window.JHC_State.set(window.JHC_State.KEYS.ORDERS, orders);
+
+          // Award loyalty coins
+          const currentCoins = window.JHC_State.get(window.JHC_State.KEYS.COINS, 250);
+          const earned = Math.floor(order.amount / 10);
+          window.JHC_State.set(window.JHC_State.KEYS.COINS, currentCoins + earned);
+
+          if (user && user.activeCoupon) {
+            delete user.activeCoupon;
+            delete user.couponText;
+            window.JHC_State.set(window.JHC_State.KEYS.USER, user);
+          }
+
+          window.JHC_UI.showNotification('Payment Successful!', 'Your order has been placed successfully.');
+          syncDashboard();
+        },
+        ondismiss: () => {
+          // Keep as failed, but update the failed ID to a new one
+          order.paymentId = 'pay_failed_' + Math.floor(100000 + Math.random() * 900000);
+          order.paymentStatus = 'Failed';
+          order.status = 'Payment Failed';
+          window.JHC_State.set(window.JHC_State.KEYS.ORDERS, orders);
+          
+          window.JHC_UI.showNotification('Payment Failed', 'Order payment retry was unsuccessful.');
+          syncDashboard();
+        }
+      });
+    }
+
+    function deleteFailedOrder(orderId) {
+      window.JHC_Sounds.cancel();
+      if (confirm('Are you sure you want to cancel this pending failed order?')) {
+        let orders = window.JHC_State.get(window.JHC_State.KEYS.ORDERS, []);
+        orders = orders.filter(o => o.orderId !== orderId);
+        window.JHC_State.set(window.JHC_State.KEYS.ORDERS, orders);
+        syncDashboard();
+        window.JHC_UI.showNotification('Order Cancelled', 'The failed order has been removed.');
+      }
+    }
+
+    // Triggers printable document viewport modal
+    function downloadTokenPDF(orderId) {
+      window.JHC_Sounds.prizeChime();
+      window.print(); // Triggers native save-to-pdf / print dialogue styled via CSS @media print
+    }
+
+    function trackOrderTimeline(orderId) {
+      window.JHC_Sounds.click();
+      const ticket = document.getElementById(`ticket-${orderId}`);
+      if (ticket) {
+        ticket.scrollIntoView({ behavior: 'smooth' });
+        ticket.style.outline = '3px solid var(--premium-gold)';
+        setTimeout(() => ticket.style.outline = '', 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>

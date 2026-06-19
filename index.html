@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jai Hind Canteen - Skip the Queue, Grab the Food</title>
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="navbar">
+    <div class="logo-wrap">
+      <!-- High-Fidelity SVG Shield Crest mimicking Jai Hind College Badge -->
+      <svg class="crest-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" width="40" height="44">
+        <!-- Shield Background -->
+        <path d="M15,10 C40,5 60,5 85,10 C85,50 80,75 50,105 C20,75 15,50 15,10 Z" fill="#1A3A6E" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Inner Gold Border -->
+        <path d="M20,14 C41,10 59,10 80,14 C80,48 75,71 50,98 C25,71 20,48 20,14 Z" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Top Banner ribbon -->
+        <path d="M10,8 C35,2 65,2 90,8 C85,16 15,16 10,8 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8"/>
+        <text x="50" y="13.5" font-family="'Poppins', sans-serif" font-weight="900" font-size="5" fill="#1A3A6E" text-anchor="middle">I WILL &amp; I CAN</text>
+        <!-- Gold Lotus Crest -->
+        <path d="M50,71 C48,77 52,77 50,83 C48,77 52,77 50,71 Z" fill="#D4AF37" stroke="#1A1A1A" stroke-width="0.8"/>
+        <!-- Jai Hind Text -->
+        <text x="50" y="42" font-family="'Playfair Display', serif" font-weight="900" font-style="italic" font-size="11" fill="#FFFFFF" text-anchor="middle">Jai</text>
+        <text x="50" y="55" font-family="'Playfair Display', serif" font-weight="900" font-style="italic" font-size="11" fill="#FFFFFF" text-anchor="middle">Hind</text>
+      </svg>
+      <div class="logo">JAI HIND CANTEEN</div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="buzz.html">Campus Buzz</a></li>
+      <li><a href="rewards.html">Rewards</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" id="nav-auth-link">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="neo-badge yellow" id="rotating-tagline">ORDER BEFORE THE BELL RINGS</span>
+      <h1>Skip The Queue.<br>Grab The Food.</h1>
+      
+      <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6;">
+        Pre-order your hot canteen snacks during lectures and collect them <span class="script-accent">instantly</span> from the Food Counter as soon as class ends. Zero queues, zero waiting.
+      </p>
+
+      <div style="display: flex; gap: 16px; margin-top: 10px;">
+        <a href="menu.html" class="btn btn-navy">Order Now <i class="fa-solid fa-arrow-right" style="margin-left: 6px;"></i></a>
+        <a href="menu.html" class="btn">Explore Menu</a>
+      </div>
+    </div>
+
+    <!-- Centerpiece Vending Machine Container -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+      <div class="vending-machine">
+        <div class="vending-header">
+          <h3>JHC MYSTERY VENDING</h3>
+          <p>Insert Coin & Pull Lever to Win Free Snacks</p>
+        </div>
+
+        <div class="vending-screen-wrapper">
+          <div class="vending-slots-grid">
+            <!-- Reel 1 -->
+            <div class="vending-slot-reel" id="reel-1">
+              <div class="reel-strip">
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+              </div>
+            </div>
+
+            <!-- Reel 2 -->
+            <div class="vending-slot-reel" id="reel-2">
+              <div class="reel-strip">
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+              </div>
+            </div>
+
+            <!-- Reel 3 -->
+            <div class="vending-slot-reel" id="reel-3">
+              <div class="reel-strip">
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+                <div class="reel-item">🪙 <span>100 JHC</span></div>
+                <div class="reel-item">🎫 <span>2X Coins</span></div>
+                <div class="reel-item">☕ <span>Coffee</span></div>
+                <div class="reel-item">🍰 <span>Dessert</span></div>
+                <div class="reel-item">🍟 <span>Fries</span></div>
+                <div class="reel-item">🪙 <span>200 JHC</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vending-controls">
+          <div class="vending-coin-slot-box">
+            <div class="coin-graphics">
+              <div class="vending-coin" id="vending-coin-trigger" onclick="JHC_Vending.insertCoin(this)">🪙</div>
+            </div>
+            <div class="coin-receiver-slot"></div>
+          </div>
+
+          <div class="lever-box">
+            <div class="lever-base" onclick="JHC_Vending.pullLever()">
+              <div class="lever-shaft" id="vending-lever-shaft">
+                <div class="lever-knob"></div>
+              </div>
+            </div>
+            <p style="font-size: 0.55rem; color:#cbd5e0; font-weight:800; margin-top:8px; text-transform:uppercase;">Pull Base</p>
+          </div>
+        </div>
+
+        <div class="prize-dispenser-bin" id="prize-bin">
+          Ready for Coin
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Stats Dashboard Counter Section -->
+  <section class="stats">
+    <div class="stat-box">
+      <h3 id="stat-active-orders">0</h3>
+      <p><span class="stat-live-dot"></span> Students Ordering Now</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 id="stat-minutes-saved">15,480</h3>
+      <p>⏱ Minutes Saved Today</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 id="stat-meals-prepared">942</h3>
+      <p>🍽 Meals Prepared Today</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>4,850+</h3>
+      <p>🎓 Active Campus Students</p>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="about">
+    <h2>Smart Campus Dining Reimagined</h2>
+    <p>
+      At Jai Hind College, we believe student breaks are precious. Standing in long canteen queue lines during a short 20-minute lecture break wastes your time. Jai Hind Canteen is the ultimate queue-busting solution. By scheduling your food order online during the final minutes of a lecture, our cooks start preparing it instantly. When the bell rings, just walk up to Counter Table 2, scan your digital QR token, grab your food, and enjoy your break immediately!
+    </p>
+  </section>
+
+  <!-- Popular / Trending items Section -->
+  <section class="specials">
+    <h2>Popular Canteen Choices</h2>
+    <div class="special-grid" id="popular-cards-grid">
+      <!-- Card 1 (User's uploaded Medu Vada photo) -->
+      <div class="card">
+        <img src="medu_vada.jpg" alt="Medu Vada">
+        <div class="card-info">
+          <div class="card-title-row">
+            <h3>Medu Vada</h3>
+            <span class="veg-dot" title="Vegetarian"></span>
+          </div>
+          <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 4px;">Golden crispy lentil doughnuts fried to perfection, served with sambar.</p>
+        </div>
+        <div class="card-price-row">
+          <span class="card-price">₹50</span>
+          <button onclick="addPopularItemToCart('si2', 'Medu Vada', 50, 'medu_vada.jpg')" class="card-btn">Add to Tray</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500" alt="Vegetable Cheese Grilled Sandwich">
+        <div class="card-info">
+          <div class="card-title-row">
+            <h3>Vegetable Cheese Grilled Sandwich</h3>
+            <span class="veg-dot" title="Vegetarian"></span>
+          </div>
+          <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 4px;">Toasted sandwich loaded with sliced vegetables, green chutney, and melted cheese.</p>
+        </div>
+        <div class="card-price-row">
+          <span class="card-price">₹110</span>
+          <button onclick="addPopularItemToCart('sa2', 'Vegetable Cheese Grilled Sandwich', 110, 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500')" class="card-btn">Add to Tray</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <img src="fried_rice.jpg" alt="Fried Rice">
+        <div class="card-info">
+          <div class="card-title-row">
+            <h3>Fried Rice</h3>
+            <span class="veg-dot" title="Vegetarian"></span>
+          </div>
+          <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 4px;">Classic wok-tossed basmati rice with spring onions, cabbage, beans, and soy sauce.</p>
+        </div>
+        <div class="card-price-row">
+          <span class="card-price">₹110</span>
+          <button onclick="addPopularItemToCart('ch2', 'Fried Rice', 110, 'fried_rice.jpg')" class="card-btn">Add to Tray</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="footer-logo">JAI HIND CANTEEN</span>
+        <p class="footer-desc">Redesigning the student dining experience at Jai Hind College, Mumbai with tech-brutalist pre-order workflows.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Browse Pages</h4>
+        <ul>
+          <li><a href="menu.html">Explore Menu</a></li>
+          <li><a href="buzz.html">Campus Buzz</a></li>
+          <li><a href="rewards.html">Loyalty Rewards</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about.html">About Canteen</a></li>
+          <li><a href="contact.html">Contact & Location</a></li>
+          <li><a href="login.html">Auth Console</a></li>
+          <li><a href="admin.html">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Contacts</h4>
+        <p style="font-size:0.8rem; opacity:0.8; line-height:1.6;">
+          📍 Churchgate, Mumbai<br>
+          📞 +91 22 2204 0294<br>
+          ✉️ principal@jaihindcollege.edu.in
+        </p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>&copy; 2026 Jai Hind College Canteen. Built for Mumbai Students.</span>
+      <span>Simulated Razorpay & Clerk Integrations Active.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  
+  <script>
+    // Live Tickers
+    let activeOrders = 18;
+    let minsSaved = 15480;
+    let mealsPrep = 942;
+
+    setInterval(() => {
+      // Small random variations
+      activeOrders = Math.max(8, activeOrders + Math.floor(Math.random() * 5 - 2));
+      const activeOrdEl = document.getElementById('stat-active-orders');
+      if (activeOrdEl) activeOrdEl.innerText = activeOrders;
+
+      minsSaved += Math.floor(Math.random() * 8 + 1);
+      const minsEl = document.getElementById('stat-minutes-saved');
+      if (minsEl) minsEl.innerText = minsSaved.toLocaleString();
+
+      mealsPrep += Math.floor(Math.random() * 2);
+      const mealsEl = document.getElementById('stat-meals-prepared');
+      if (mealsEl) mealsEl.innerText = mealsPrep;
+    }, 4000);
+
+    // Initial load sync
+    document.getElementById('stat-active-orders').innerText = activeOrders;
+    
+    // Rotating taglines
+    const taglines = [
+      "Order Before The Bell Rings",
+      "Food Ready Before You Reach",
+      "Campus Dining Reimagined",
+      "Smart Food. Zero Waiting.",
+      "Your Break Starts Instantly"
+    ];
+    let tagIdx = 0;
+    setInterval(() => {
+      tagIdx = (tagIdx + 1) % taglines.length;
+      const tagEl = document.getElementById('rotating-tagline');
+      if (tagEl) {
+        tagEl.style.opacity = '0';
+        setTimeout(() => {
+          tagEl.innerText = taglines[tagIdx];
+          tagEl.style.opacity = '1';
+        }, 300);
+      }
+    }, 5000);
+
+    // Direct checkout simulation from homepage items
+    function addPopularItemToCart(id, name, price, img) {
+      window.JHC_Cart.add({
+        id: id,
+        name: name,
+        price: price,
+        image: img,
+        quantity: 1,
+        veg: !name.toLowerCase().includes('chicken')
+      });
+      
+      const triggerEl = event.target;
+      window.JHC_UI.triggerSFX('TRAY ADDED!', triggerEl);
+      window.JHC_UI.showNotification('Tray Updated', `${name} has been added to your order tray.`);
+    }
+  </script>
+
+</body>
+</html>
